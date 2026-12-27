@@ -1,8 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=netifd-proto-dhcpplus
-PKG_VERSION:=0.3.1
-PKG_RELEASE:=1
+include ../version.mk
 PKG_LICENSE:=MIT
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 

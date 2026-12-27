@@ -1,19 +1,19 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-proto-dhcpplus
-PKG_VERSION:=0.3.1
-PKG_RELEASE:=1
+include ../version.mk
 PKG_LICENSE:=MIT
-PKGARCH:=all
 
 include $(INCLUDE_DIR)/package.mk
 
 define Package/luci-proto-dhcpplus
   SECTION:=luci
+  PKGARCH:=all
   CATEGORY:=LuCI
   SUBMENU:=6. Protocols
   TITLE:=LuCI support for DHCP+ automatic authentication
-  DEPENDS:=+luci-base +netifd-proto-dhcpplus
+  DEPENDS:=+luci-base
+  EXTRA_DEPENDS:=netifd-proto-dhcpplus (=$(PKG_VERSION)-r$(PKG_RELEASE))
 endef
 
 define Build/Compile

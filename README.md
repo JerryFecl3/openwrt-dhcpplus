@@ -2,7 +2,7 @@
 
 为 OpenWrt 增加 DHCP+ 协议选项，继续使用系统原版 udhcpc 和 netifd DHCP 脚本。
 
-当前源码对应 `netifd-proto-dhcpplus 0.3.1-r1` 和 `luci-proto-dhcpplus 0.3.1-r1`。已验证环境为 OpenWrt 25.12 系列、x86_64/musl、辽宁联通的一条 IPTV 线路；不代表其他地区、运营商或架构已经兼容。
+当前源码对应 `netifd-proto-dhcpplus 0.3.2-r1` 和 `luci-proto-dhcpplus 0.3.2-r1`。已验证环境为 OpenWrt 25.12 系列、x86_64/musl、辽宁联通的一条 IPTV 线路；不代表其他地区、运营商或架构已经兼容。
 
 算法字段、合成测试向量、进程隔离、续租差异与证据边界见 [DHCP+ 协议与实现笔记](docs/protocol.md)。
 
@@ -35,17 +35,16 @@ apk add luci-proto-dhcpplus
 
 ## 源码构建
 
-将 `package/` 下两个目录复制至匹配目标固件的 OpenWrt SDK `package/` 中，运行：
+在匹配的官方 SDK 根目录把两个包目录分别链接到 package/，保留共同的上级目录及 version.mk。
 
 ```sh
-make menuconfig
+ln -s /path/to/openwrt-dhcpplus/package/*-proto-dhcpplus package/
+make defconfig
 make package/netifd-proto-dhcpplus/compile V=s
 make package/luci-proto-dhcpplus/compile V=s
 ```
 
-SDK 用目标工具链编译 `src/udhcpc-xid.c`。本轮整理未重新执行完整 SDK 构建，其他架构须实测。
-
-也可用 `python tools/stage.py --helper /path/to/udhcpc-xid.so` 配合 `tools/mkpkg.sh` 进行本地 APK 打包；辅助库必须由目标架构工具链构建，打包器须来自可信 OpenWrt 构建环境。
+核心包按架构编译，LuCI 包为 noarch。两者共用 `package/version.mk`，必须同版本安装。
 
 ## 测试
 
